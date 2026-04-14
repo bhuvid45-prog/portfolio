@@ -1,0 +1,162 @@
+:root {
+  --cream: #F5E9DC;
+  --rust: #B55233;
+  --gold: #C9A96E;
+  --dark: #1A1A1A;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none;
+}
+
+body {
+  font-family: 'DM Mono', monospace;
+  background: var(--cream);
+  color: var(--dark);
+}
+
+/* CURSOR */
+.cursor {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: 0.2s;
+  z-index: 999;
+}
+
+.cursor.hover {
+  transform: translate(-50%, -50%) scale(2.5);
+  background: rgba(201,169,110,0.2);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+}
+
+.hero-title span {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+/* MARQUEE */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+}
+
+.track {
+  display: inline-block;
+  padding: 20px 0;
+  animation: scroll 18s linear infinite;
+}
+
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* GRID */
+.projects {
+  padding: 60px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.item {
+  position: relative;
+  overflow: hidden;
+}
+
+.large {
+  grid-column: span 2;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+.item:hover img {
+  transform: scale(1.1);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.item:hover .overlay {
+  opacity: 1;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 80px 20px;
+}
+
+.stat h2 {
+  font-size: 3rem;
+  color: var(--rust);
+}
+
+/* SERVICES */
+.services {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 60px;
+  gap: 20px;
+}
+
+.card {
+  padding: 40px;
+  border: 1px solid var(--dark);
+  transition: 0.3s;
+}
+
+.card:hover {
+  background: var(--rust);
+  color: white;
+  transform: translateY(-10px);
+}
+
+/* CONTACT */
+.contact {
+  padding: 100px 60px;
+  text-align: center;
+}
+
+/* ANIMATION CLASS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(60px);
+}
